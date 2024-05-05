@@ -3,25 +3,20 @@ const User = require("../models/User");
 // handle errors
 const handleErrors = (err) => {
   console.log(err.message, err.code);
-  let errors = { email: '', password: '' };
 
-  // duplicate email error
-  if (err.code === 11000) {
-    errors.email = 'that email is already registered';
-    return errors;
-  }
-
-  // validation errors
-  if (err.message.includes('user validation failed')) {
-    // console.log(err);
-    Object.values(err.errors).forEach(({ properties }) => {
-      // console.log(val);
-      // console.log(properties);
-      errors[properties.path] = properties.message;
-    });
-  }
-
-  return errors;
+  const errorMsg={email: "", password: ""};
+    if (error.code==11000){
+        errorMsg["email"]="Email already exists";
+    }
+    else{
+        if (error.errors.email){
+            errorMsg["email"]=error.errors.email.properties.message;
+        }
+        if (error.errors.password){
+            errorMsg["password"]=error.errors.password.properties.message;
+        }
+    }
+  return errorMsg;
 }
 
 // controller actions
